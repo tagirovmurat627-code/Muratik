@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>bomber.com — Вход</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #0a0a0f;
+    color: #eaeaea;
+    min-height: 100vh;
+    padding: 30px 20px;
+  }
+  .header {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  .logo {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #ff3b3b, #ff8a00);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .subtitle {
+    color: #888;
+    font-size: 14px;
+    margin-top: 6px;
+  }
+
+  /* Основная форма входа */
+  .main-login {
+    max-width: 420px;
+    margin: 0 auto 40px;
+    background: #14141c;
+    border: 1px solid #262633;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  }
+  .main-login h2 {
+    font-size: 20px;
+    margin-bottom: 18px;
+    text-align: center;
+  }
+  .field {
+    margin-bottom: 14px;
+  }
+  .field label {
+    display: block;
+    font-size: 13px;
+    color: #9a9aab;
+    margin-bottom: 6px;
+  }
+  .field input {
+    width: 100%;
+    padding: 12px 14px;
+    background: #0d0d14;
+    border: 1px solid #2a2a3a;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 15px;
+    outline: none;
+    transition: border 0.2s;
+  }
+  .field input:focus { border-color: #ff3b3b; }
+  .btn {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.2s;
+    margin-top: 6px;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary {
+    background: linear-gradient(90deg, #ff3b3b, #ff8a00);
+    color: #fff;
+  }
+  .btn-secondary {
+    background: #1e1e2a;
+    color: #ccc;
+    border: 1px solid #2a2a3a;
+  }
+  .hint {
+    font-size: 13px;
+    color: #ffb84d;
+    text-align: center;
+    margin-top: 12px;
+    min-height: 18px;
+  }
+  .code-step { display: none; }
+
+  /* Сетка 25 входов */
+  .grid-title {
+    text-align: center;
+    font-size: 18px;
+    margin-bottom: 18px;
+    color: #ccc;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .card {
+    background: #14141c;
+    border: 1px solid #262633;
+    border-radius: 14px;
+    padding: 18px;
+    transition: border 0.2s, transform 0.2s;
+  }
+  .card:hover {
+    border-color: #ff3b3b;
+    transform: translateY(-3px);
+  }
+  .card .num {
+    font-size: 12px;
+    color: #ff8a00;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .card input {
+    width: 100%;
+    padding: 9px 11px;
+    background: #0d0d14;
+    border: 1px solid #2a2a3a;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 13px;
+    outline: none;
+    margin-bottom: 8px;
+  }
+  .card input:focus { border-color: #ff3b3b; }
+  .card .btn {
+    padding: 9px;
+    font-size: 13px;
+    margin-top: 0;
+  }
+  .card .status {
+    font-size: 12px;
+    color: #5a5a6a;
+    text-align: center;
+    margin-top: 8px;
+    min-height: 16px;
+  }
+  .card.ok .status { color: #3ddc84; }
+</style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="logo">BOMBER.COM</div>
+    <div class="subtitle">Демо-страница входа · код всегда 1234</div>
+  </div>
+
+  <!-- ОСНОВНАЯ ФОРМА -->
+  <div class="main-login">
+    <h2>Вход по номеру телефона</h2>
+
+    <div id="stepPhone">
+      <div class="field">
+        <label>Номер телефона</label>
+        <input type="tel" id="phone" placeholder="+7 900 000-00-00">
+      </div>
+      <button class="btn btn-primary" onclick="sendCode('phone','hintPhone')">Получить код</button>
+      <div class="hint" id="hintPhone"></div>
+    </div>
+
+    <div id="stepCode" class="code-step">
+      <div class="field">
+        <label>Код из SMS</label>
+        <input type="text" id="code" maxlength="4" placeholder="••••">
+      </div>
+      <button class="btn btn-primary" onclick="verifyCode('code','hintPhone')">Войти</button>
+      <button class="btn btn-secondary" onclick="resetMain()">Назад</button>
+      <div class="hint" id="hintCode"></div>
+    </div>
+  </div>
+
+  <!-- СЕТКА 25 ВХОДОВ -->
+  <div class="grid-title">Дополнительные входы (25)</div>
+  <div class="grid" id="grid"></div>
+
+<script>
+  // === ОСНОВНАЯ ФОРМА ===
+  function sendCode(inputId, hintId) {
+    const phone = document.getElementById(inputId).value.trim();
+    const hint = document.getElementById(hintId);
+    if (phone.length < 5) {
+      hint.textContent = 'Введите корректный номер';
+      return;
+    }
+    hint.textContent = 'Код отправлен (демо: 1234)';
+    document.getElementById('stepPhone').style.display = 'none';
+    document.getElementById('stepCode').style.display = 'block';
+  }
+
+  function verifyCode(inputId, hintId) {
+    const code = document.getElementById(inputId).value.trim();
+    const hint = document.getElementById(hintId);
+    if (code === '1234') {
+      hint.style.color = '#3ddc84';
+      hint.textContent = '✅ Успешный вход (демо)';
+    } else {
+      hint.style.color = '#ff5a5a';
+      hint.textContent = '❌ Неверный код. Попробуй 1234';
+    }
+  }
+
+  function resetMain() {
+    document.getElementById('stepPhone').style.display = 'block';
+    document.getElementById('stepCode').style.display = 'none';
+    document.getElementById('hintPhone').textContent = '';
+    document.getElementById('code').value = '';
+    document.getElementById('hintCode').textContent = '';
+  }
+
+  // === ГЕНЕРАЦИЯ 25 КАРТОЧЕК ===
+  const grid = document.getElementById('grid');
+  for (let i = 1; i <= 25; i++) {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="num">ВХОД #${String(i).padStart(2,'0')}</div>
+      <input type="tel" placeholder="+7 900 000-00-00" id="p${i}">
+      <button class="btn btn-primary" onclick="cardSend(${i})">Получить код</button>
+      <div class="status" id="s${i}"></div>
+    `;
+    grid.appendChild(card);
+  }
+
+  function cardSend(i) {
+    const phone = document.getElementById('p' + i).value.trim();
+    const status = document.getElementById('s' + i);
+    if (phone.length < 5) {
+      status.textContent = 'Введите номер';
+      status.style.color = '#ff5a5a';
+      return;
+    }
+    status.textContent = 'Код отправлен (1234)';
+    status.style.color = '#ffb84d';
+    // Через 1.5 сек — имитация успешного входа
+    setTimeout(() => {
+      status.textContent = '✅ Вход выполнен (демо)';
+      status.style.color = '#3ddc84';
+      document.getElementById('p' + i).closest('.card').classList.add('ok');
+    }, 1500);
+  }
+</script>
+
+</body>
+</html>

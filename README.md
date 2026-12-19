@@ -1,2 +1,0 @@
-# Muratik
-Bomber.gg
